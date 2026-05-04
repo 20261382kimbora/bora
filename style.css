@@ -1,0 +1,219 @@
+/* 기본 초기화 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* 전체 배경 */
+.container { 
+    background-image: url("./news_bg.png");
+    width: 100%;
+    min-height: 100vh;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    padding: 40px 10px; /* 좌우 여백을 살짝 주어 모바일 대응 */
+}
+
+/* 제목 종이 영역 */
+/* 제목 영역: 글자 크기에 맞춰 종이 배경이 늘어나도록 수정 */
+.title {
+    /* [핵심] 글자 너비만큼만 영역을 잡고, 높이는 자동 조절 */
+    width: fit-content;
+    max-width: 90%;          /* 모바일에서 화면을 넘지 않도록 제한 */
+    height: auto;            /* 높이 고정 해제 */
+    
+    /* 중앙 정렬 및 아래쪽 여백 */
+    margin: 0 auto 30px; 
+    
+    /* [중요] 종이 배경 안쪽 여백: 이 수치를 조절하여 종이 크기를 체감상 맞춥니다 */
+    padding: 80px 90px;       /* 상하 30px, 좌우 50px */
+    
+    /* 내부 글자 중앙 정렬 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* 배경 이미지 설정 */
+    background-image: url("./title-paper.png");
+    /* [핵심] 배경 이미지를 정해진 영역에 꽉 채우도록 설정 (글자 커지면 같이 늘어남) */
+    background-size: 100% 100%; 
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.title h1 {
+    /* [디자인 유지] 글자 크기, 폰트, 색상 */
+    font-size: clamp(1.8rem, 6vw, 2.5rem); /* 모바일~데스크탑 글자 크기 최적화 */
+    font-family: "Just Another Hand", cursive;
+    font-weight: 400;
+    line-height: 1.1;
+    color: #111; /* 기존 검은색 계열 유지 */
+    
+    /* 글자가 종이를 벗어나지 않게 설정 */
+    text-align: center;
+    white-space: nowrap;      /* 글자가 줄바꿈되어 종이를 벗어나는 것 방지 */
+}
+
+/* 메인 카드 */
+.feature {
+    width: 100%;
+    max-width: 380px; /* 조금 더 넉넉하게 조정 */
+    margin: 0 auto 24px;
+    background-color: #8c7763;
+    border: 2px solid #5a4738;
+    border-radius: 14px;
+    padding: 30px 15px 20px; /* 상단 패딩 늘림 (라벨 공간) */
+    position: relative;
+}
+
+/* section 라벨 */
+.sub-title {
+    position: absolute;
+    top: -15px;
+    left: 15px;
+    background-color: #7a6656;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+    font-family: "Noto Sans KR", sans-serif;
+    z-index: 10;
+}
+
+/* 레이아웃 컨테이너 (그리드 적용) */
+.ff {
+    display: grid; /* 이 코드가 반드시 있어야 grid-template이 작동함 */
+    grid-template-columns: 1fr; /* 모바일은 1열 */
+    gap: 20px;
+    justify-items: center;
+}
+
+/* TV 이미지 영역 */
+.tv-view {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    /* [추가] 자식 요소(사진)를 겹치기 위한 기준점 설정 */
+    position: relative; 
+}
+
+/* TV 전체를 감싸는 컨테이너 (틀과 사진을 묶음) */
+.tv-container {
+    position: relative;
+    width: 280px; /* .tv 이미지와 동일한 너비 */
+    max-width: 100%;
+}
+
+.tv {
+    width: 100%;
+    height: auto;
+    display: block;
+    /* [중요] TV 틀이 사진보다 위로 올라오도록 설정 */
+    position: relative;
+    z-index: 2; 
+    /* TV 틀 뒤로 클릭이 가능하게 하려면(필요시) */
+    pointer-events: none; 
+}
+
+/* [신규 추가] 자바스크립트가 사진을 넣을 태그 */
+.main-album-art {
+    position: absolute;
+    /* TV 화면 구멍 위치에 맞게 조절 (브라우저에서 보면서 %를 조절하세요) */
+    top: 15%;  
+    left: 12%; 
+    width: 55%;  /* TV 화면 가로 크기 */
+    height: 60%; /* TV 화면 세로 크기 */
+    
+    z-index: 1;  /* TV 틀(2)보다 아래에 배치 */
+    object-fit: cover; /* 사진 비율 유지 */
+}
+/* 음악 정보 종이 */
+.music-info {
+    width: 100%;
+    max-width: 250px;
+    min-height: 200px;
+    background-image: url("./source/torn_paper.png");
+    background-size: 100% 100%; /* 종이 크기에 맞춰 꽉 채움 */
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    text-align: center;
+}
+
+.song-title {
+    font-family: "Just Another Hand", cursive;
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: #111;
+}
+
+.music-info audio {
+    width: 100%; /* 종이 안에서 꽉 차게 */
+    max-width: 200px;
+}
+
+/* 가로 스크롤 CD 리스트 */
+.tapeList {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding: 10px 5px 20px;
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto;
+    /* 스크롤바 커스텀 (크롬/사파리) */
+    -webkit-overflow-scrolling: touch;
+}
+
+/* 스크롤바 디자인 숨기기 (깔끔하게 보이기 위함) */
+.tapeList::-webkit-scrollbar {
+    height: 6px;
+}
+.tapeList::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,0.2);
+    border-radius: 10px;
+}
+
+.cd {
+    flex: 0 0 auto;    /* 크기가 절대 변하지 않도록 고정 */
+    width: 110px;      /* 가로 크기 통일 */
+    height: 110px;     /* 세로 크기 통일 (정사각형) */
+    overflow: hidden;  /* 혹시나 사진이 박스 밖으로 나가면 숨김 */
+    transition: transform 0.3s ease;
+    
+    /* [추가] CD들 사이가 너무 붙어있다면 여백을 살짝 줍니다 */
+    margin: 5px; 
+}
+
+.cd:hover {
+    transform: scale(1.1);
+}
+
+.cd img {
+    width: 100%;       /* 박스 너비에 꽉 맞춤 */
+    height: 100%;      /* 박스 높이에 꽉 맞춤 */
+    
+    /* [변경] contain 대신 cover를 쓰면 
+       이미지 비율이 달라도 빈 공간 없이 박스를 꽉 채웁니다! */
+    object-fit: cover; 
+    
+    /* [선택] 만약 모든 CD를 동그랗게 만들고 싶다면 추가하세요 */
+    /* border-radius: 50%; */
+}
+
+
+/* 화면이 넓어질 때 (데스크탑 버전) */
+@media (min-width: 600px) {
+    .ff {
+        grid-template-columns: 1fr 1fr; /* 화면이 크면 2열로 배치 */
+    }
+    .feature {
+        max-width: 600px;
+    }
+}
